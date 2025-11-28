@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --color-primary: #000000;
+    --color-secondary: #FFFFFF;
+    --color-accent: #E3000F;
+    --color-accent-dark: #C0000D;
+    --color-text-dark: #000000;
+    --color-text-light: #555555;
+    --color-bg-main: #F4F4F4;
+    --color-bg-subtle: #FAFAFA;
+    --color-error: #D93025;
+    --color-success: #0C7D52;
+    --shadow-pro: 0 12px 35px rgba(0, 0, 0, 0.2);
+    --shadow-focus: 0 0 0 4px rgba(227, 0, 15, 0.3);
+    --transition-speed: 0.3s;
+    --font-family-base: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-base);
+    color: var(--color-text-dark);
+    line-height: 1.5;
+    background-color: var(--color-bg-main);
+}
+
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px; 
+    background-color: var(--color-primary);
+}
+
+.login-container,
+.registro-container {
+    background-color: var(--color-secondary);
+    padding: 45px 50px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-pro);
+    width: 90%;
+    max-width: 450px; 
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.login-container:hover,
+.registro-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+    .login-container,
+    .registro-container {
+        max-width: 480px; 
+    }
+}
+
+.login-title,
+.registro-title {
+    text-align: center;
+    color: var(--color-text-dark);
+    margin-bottom: 35px;
+    font-size: 2rem;
+    font-weight: 700;
+    border-bottom: 3px solid var(--color-accent);
+    padding-bottom: 15px;
+}
+
+.help-text {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px; 
+    color: var(--color-text-dark);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #DDDDDD; 
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-subtle); 
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-focus);
+    outline: none;
+    background-color: var(--color-secondary); 
+}
+
+.fas {
+    margin-right: 8px;
+    color: var(--color-accent);
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    letter-spacing: 0.7px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(227, 0, 15, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 20px; 
+    font-size: 0.9rem;
+}
+
+.back-link a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.back-link a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 14px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    border-left: 5px solid transparent; 
+    font-size: 0.95rem;
+}
+
+.alert.error {
+    background-color: #ffeaea;
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.alert.success {
+    background-color: #e6f7e6;
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+@media (max-width: 550px) {
+    .login-body {
+        padding: 10px;
+    }
+    .login-container,
+    .registro-container {
+        padding: 30px 20px;
+        max-width: 98%; 
+        border-radius: 12px;
+    }
+    .login-title,
+    .registro-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+    }
+    .form-group input,
+    .form-group select {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+    .btn-primary {
+        padding: 13px;
+        font-size: 1rem;
+    }
+}
